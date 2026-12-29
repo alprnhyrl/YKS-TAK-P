@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YKS Takip</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--pn:#ffffff;--soft:#f1f8f3;--tx:#1c2a22;--mu:#5f726a;--ln:#dcebe0;--ac:#1f8a4c;--ok:#1f8a4c;--no:#7a5b00;--wa:#2f9e5b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#fff;border-bottom:3px solid var(--ac);padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button,select,input{font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:5px;padding:5px 10px}
+button{cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+main{max-width:1020px;margin:0 auto;padding:18px 20px 50px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln);margin:12px 0}
+.c{padding:12px 14px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--pn)}
+.big{font-size:28px;font-weight:700;line-height:1.2}
+.big small{font-size:13px;color:var(--mu);font-weight:400}
+.mu{color:var(--mu);font-size:13px}
+.up{color:var(--ok);font-weight:600}.dn{color:var(--no);font-weight:600}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--pn)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left}
+th{font-weight:600;color:var(--mu);font-size:13px;border-bottom:2px solid var(--ln);background:var(--soft)}
+tr:hover td{background:var(--soft)}
+input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.s0{color:var(--mu)}.s1{color:var(--wa)}.s2{color:var(--ac)}.s3{color:var(--ok)}
+input[type=number]{width:62px}
+h2{font-size:16px;margin:22px 0 6px}
+.note{border-left:3px solid var(--ac);padding:6px 12px;background:var(--soft);margin:10px 0}
+footer{margin-top:30px;padding-top:12px;border-top:1px solid var(--ln)}
+svg{color:var(--ac);display:block;margin-top:6px}
+.sb{border-radius:999px}
+.x{padding:0 6px;line-height:1.3;border-radius:4px}
+.kt td:first-child{position:sticky;left:0;background:#fff;min-width:230px}
+.kt tr.sec td{background:var(--ac);color:#fff;font-weight:600;position:static}
+.g.w{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.ks{font-size:19px;color:var(--ac);margin-top:34px;padding-top:14px;border-top:3px solid var(--ac)}
+.pl{min-width:880px}
+.pl th.td,.pl td.td{background:#e3f4e9}
+.pl td{vertical-align:top;padding:4px}
+.pl textarea{width:100%;min-width:110px;font:inherit;font-size:13px;color:var(--tx);border:1px solid var(--ln);border-radius:5px;padding:5px 7px;resize:vertical;background:#fff}
+.pl textarea:focus-visible,.pl input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.pl td.tm{min-width:118px;white-space:nowrap}
+.pl td.tm input{width:96px;font-weight:600}
+.rc{border:1px solid var(--ln);border-left:4px solid var(--ac);padding:10px 14px;margin:8px 0;background:#fff;border-radius:0 6px 6px 0}
+.rc b{font-size:15px}
+.tag{display:inline-block;font-size:12px;background:var(--soft);border:1px solid var(--ln);color:var(--ac);border-radius:999px;padding:0 8px;margin-left:6px}
+.un{border:1px solid var(--ln);border-radius:8px;margin:8px 0}
+.un>button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;padding:10px 14px;font-weight:600;background:var(--soft)}
+.pf{display:flex;gap:8px;padding:6px 14px}.pf>button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+#pv{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
+#pv .row{margin:0;padding:8px 12px}#pv b{flex:1}#pv iframe{flex:1;border:0;width:100%}
+</style></head>
+<body>
+<header><h1>YKS Takip</h1>
+<nav>
+<button data-t="konu" onclick="go(this)">Konu Takip</button>
+<button data-t="deneme" onclick="go(this)">Deneme Takibi</button>
+<button data-t="analiz" onclick="go(this)">Deneme Analizi</button>
+<button data-t="plan" onclick="go(this)">Haftalık Program</button>
+<button data-t="calis" onclick="go(this)">Çalışma Takibi</button>
+<button data-t="notlar" onclick="go(this)">Notlar</button>
+</nav></header>
+<main><div id="warn"></div><div id="app"></div>
+<footer class="row"><button onclick="exp()">Yedek indir (JSON)</button>
+<button onclick="document.getElementById('imp').click()">Yedekten yükle</button>
+<input id="imp" type="file" accept=".json" hidden onchange="imp(this.files[0])">
+<span class="mu">Veriler bu tarayıcıda saklanır. Arada bir yedek indirmeni öneririm.</span></footer></main>
+<script>
+const S={mat:'Matematik',fiz:'Fizik',kim:'Kimya',biy:'Biyoloji',turk:'Türkçe',tar:'Tarih',cog:'Coğrafya',fel:'Felsefe',din:'Din Kültürü'};
+const SUB={TYT:['mat','fiz','kim','biy','turk','tar','cog','fel','din'],AYT:['mat','fiz','kim','biy']};
+const Q={TYT:{mat:40,fiz:7,kim:7,biy:6,turk:40,tar:5,cog:5,fel:5,din:5},AYT:{mat:40,fiz:14,kim:13,biy:13}};
+const ST=['Başlanmadı','Konu çalışıldı','Soru çözüldü','Pekişti'];
+const T={TYT:{
+mat:"Temel Kavramlar|Sayı Basamakları|Bölme ve Bölünebilme|EBOB-EKOK|Rasyonel Sayılar|Basit Eşitsizlikler|Mutlak Değer|Üslü Sayılar|Köklü Sayılar|Çarpanlara Ayırma|Oran-Orantı|Denklem Çözme|Sayı-Kesir Problemleri|Yaş Problemleri|Yüzde-Kâr-Zarar|Hareket Problemleri|İşçi-Havuz Problemleri|Karışım Problemleri|Kümeler|Mantık|Fonksiyonlar|Polinomlar|2. Dereceden Denklemler|Permütasyon-Kombinasyon-Olasılık|Veri ve İstatistik|Geometri: Açılar|Geometri: Üçgenler|Geometri: Çokgenler-Dörtgenler|Geometri: Çember ve Daire|Geometri: Analitik Geometri|Geometri: Katı Cisimler",
+fiz:"Fizik Bilimine Giriş|Madde ve Özellikleri|Hareket ve Kuvvet|Newton’ın Hareket Yasaları|İş-Güç-Enerji|Isı-Sıcaklık-Genleşme|Basınç|Kaldırma Kuvveti|Elektrostatik|Elektrik Akımı ve Devreler|Manyetizma|Dalgalar|Optik",
+kim:"Kimya Bilimi|Atom ve Periyodik Sistem|Kimyasal Türler Arası Etkileşimler|Maddenin Halleri|Kimyanın Temel Kanunları|Mol Kavramı|Kimyasal Hesaplamalar|Karışımlar|Asitler-Bazlar-Tuzlar|Kimya Her Yerde",
+biy:"Canlıların Ortak Özellikleri|Canlıların Temel Bileşenleri|Hücre ve Organelleri|Madde Geçişleri|Canlıların Sınıflandırılması|Hücre Bölünmeleri|Kalıtım|Ekosistem Ekolojisi",
+turk:"Sözcükte Anlam|Cümlede Anlam|Paragrafta Anlam|Anlatım Biçimleri ve Düşünceyi Geliştirme Yolları|Ses Bilgisi|Yapım ve Çekim Ekleri|İsimler ve Zamirler|Sıfatlar ve Zarflar|Fiiller ve Fiilimsiler|Edat, Bağlaç, Ünlem|Cümlenin Ögeleri|Cümle Türleri|Yazım Kuralları|Noktalama İşaretleri|Anlatım Bozuklukları|Sözel Mantık ve Grafik Yorumlama",
+tar:"Tarih Bilimi|İlk ve Orta Çağlarda Türk Dünyası|İslam Medeniyetinin Doğuşu|Türk-İslam Devletleri|Beylikten Devlete Osmanlı|Dünya Gücü Osmanlı|Değişen Dünya Dengeleri ve Osmanlı|XX. Yüzyıl Başlarında Osmanlı|Kurtuluş Savaşı|Atatürk İlke ve İnkılapları|İki Savaş Arası ve II. Dünya Savaşı|Soğuk Savaş ve Günümüz",
+cog:"Doğa ve İnsan|Dünya’nın Şekli ve Hareketleri|Harita Bilgisi|Atmosfer ve İklim|Yer Şekilleri ve Dış Kuvvetler|Su, Toprak ve Bitki Örtüsü|Nüfus ve Yerleşme|Ekonomik Faaliyetler|Türkiye’nin Coğrafi Konumu|Doğal Afetler|Bölgeler ve Ülkeler",
+fel:"Felsefeyle Tanışma|Bilgi Felsefesi|Varlık Felsefesi|Ahlak Felsefesi|Sanat Felsefesi|Din Felsefesi|Siyaset Felsefesi|Bilim Felsefesi",
+din:"Bilgi ve İnanç|Din ve İslam|İslam ve İbadet|Gençlik ve Değerler|Allah-İnsan İlişkisi|Hz. Muhammed’in Hayatı|Vahiy ve Akıl|Yaşayan Dinler|Kur’an’ın Temel Özellikleri|İslam Düşüncesinde Yorumlar"},
+AYT:{
+mat:"Fonksiyonlar|Polinomlar|2. Dereceden Denklem ve Eşitsizlikler|Parabol|Trigonometri|Logaritma|Diziler|Limit ve Süreklilik|Türev|İntegral|Permütasyon-Kombinasyon|Binom ve Olasılık|Doğrunun Analitiği|Çemberin Analitiği|Dönüşümler|Geometri: Çokgenler-Dörtgenler|Geometri: Çember ve Daire|Geometri: Katı Cisimler",
+fiz:"Vektörler|Bağıl Hareket|Newton’ın Hareket Yasaları|Sabit İvmeli Hareket|İki Boyutta Hareket (Atış)|Enerji ve Hareket|İtme ve Momentum|Tork ve Denge|Kütle Merkezi|Basit Makineler|Elektriksel Kuvvet ve Alan|Elektriksel Potansiyel|Sığa ve Elektrik Alan|Manyetik Alan ve Kuvvet|İndüksiyon|Alternatif Akım ve Transformatör|Çembersel Hareket|Dönerek Öteleme|Kütle Çekim|Basit Harmonik Hareket|Dalga Mekaniği|Atom Fiziği ve Radyoaktivite|Modern Fizik",
+kim:"Modern Atom Teorisi|Gazlar|Sıvı Çözeltiler ve Çözünürlük|Kimyasal Tepkimelerde Enerji|Kimyasal Tepkimelerde Hız|Kimyasal Denge|Asit-Baz Dengesi|Çözünürlük Dengesi|Kimya ve Elektrik|Karbon Kimyasına Giriş|Organik Bileşikler|Enerji Kaynakları ve Bilimsel Gelişmeler",
+biy:"Sinir Sistemi|Endokrin Sistem|Duyu Organları|Destek ve Hareket Sistemi|Sindirim Sistemi|Dolaşım ve Bağışıklık|Solunum Sistemi|Boşaltım Sistemi|Üreme ve Embriyonik Gelişim|Komünite ve Popülasyon Ekolojisi|Genetik Şifre ve Protein Sentezi|Fotosentez ve Kemosentez|Hücresel Solunum|Bitki Biyolojisi|Biyoteknoloji ve Genetik Mühendisliği"}};
+for(const t in T)for(const s in T[t])T[t][s]=T[t][s].split('|');
+
+const KEY='yks_takip_v1',$=q=>document.querySelector(q);
+let D={ex:[],wr:[],src:{},sd:{}},V={tab:'konu',sub:'mat',dt:'TYT',e:null,ws:'mat'};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function mig(){D.st=D.st||{};D.ex=D.ex||[];D.wr=D.wr||[];D.src=D.src||{};D.sd=D.sd||{};
+ if(!D.pl||!D.pl.r){const b=Date.now();D.pl={r:['09:00','11:00','14:00','16:00','19:00','21:00'].map((t,i)=>({id:b+i,t})),c:{}}}
+ Object.keys(D.src).forEach(k=>{if(k.includes('|'))return;
+  (D.src[k]||[]).forEach(r=>{const ts=['TYT','AYT'].filter(t=>Object.keys(D.sd).some(x=>x.startsWith(t+'|'+k+'|')&&x.endsWith('|'+r.id)));
+   (ts.length?ts:['TYT','AYT']).forEach(t=>{const key=t+'|'+k;(D.src[key]=D.src[key]||[]).push(r)})});
+  delete D.src[k]})}
+mig();
+let canSave=true;
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){canSave=false;$('#warn').innerHTML='<div class="note">Tarayıcı kaydı kapalı görünüyor. Veriler sadece bu oturumda kalır; çıkmadan önce “Yedek indir” ile kaydet.</div>'}
+function save(){if(canSave)try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const net=v=>v?+(v[0]-v[1]/4).toFixed(2):null;
+const exs=t=>D.ex.filter(e=>e.t===t).sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id);
+const today=()=>new Date().toISOString().slice(0,10);
+const SC=['mat','fiz','kim','biy'];
+const btn=(txt,on,js,c)=>`<button class="${(on?'on ':'')+(c||'')}" onclick="${js}">${txt}</button>`;
+function go(b){V.tab=b.dataset.t;render()}
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));
+ const o=document.querySelector('.sc'),x=o?o.scrollLeft:0;
+ $('#app').innerHTML={konu,deneme,analiz,plan,calis,notlar}[V.tab]();
+ const n=document.querySelector('.sc');if(n)n.scrollLeft=x;
+}
+
+/* 1. Konu takip */
+function pv(t,s){const SR=D.src[t+'|'+s]||[],n=T[t][s].length;let d=0;T[t][s].forEach((_,i)=>{if(SR.some(r=>D.sd[t+'|'+s+'|'+i+'|'+r.id]))d++});return [d,n,Math.round(d/n*100)]}
+function srcN(t,s,id){let c=0;T[t][s].forEach((_,i)=>{if(D.sd[t+'|'+s+'|'+i+'|'+id])c++});return c}
+function upd(t,s){const [d,n,p]=pv(t,s);$('#pg_'+t).textContent=`${d} / ${n} konu tamamlandı (%${p})`;$('#pb_'+t).style.width=p+'%';
+ (D.src[t+'|'+s]||[]).forEach(r=>$('#sc_'+t+'_'+r.id).textContent=srcN(t,s,r.id)+' / '+n+' konu')}
+function ksec(t,s){
+ const SR=D.src[t+'|'+s]||[],L=T[t][s],[d,n,p]=pv(t,s);
+ const sh=SR.map(r=>`<th style="min-width:130px">${esc(r.n)} <button class="x" title="Kaynağı sil" onclick="delSrc('${t}','${s}',${r.id})">×</button><div class="mu" id="sc_${t}_${r.id}">${srcN(t,s,r.id)} / ${L.length} konu</div></th>`).join('');
+ const rows=L.map((nm,i)=>`<tr><td>${i+1}. ${nm}</td>${SR.map(r=>`<td><input type="checkbox" ${D.sd[t+'|'+s+'|'+i+'|'+r.id]?'checked':''} onchange="tks('${t}','${s}',${i},${r.id},this)"></td>`).join('')}</tr>`).join('');
+ return `<h2 class="ks">${t} ${S[s]}</h2>
+ <div><span class="mu" id="pg_${t}">${d} / ${n} konu tamamlandı (%${p})</span><div class="bar"><i id="pb_${t}" style="width:${p}%"></i></div></div>
+ <div class="row"><input id="sn_${t}" placeholder="${t} ${S[s]} kaynağı ekle (örn. Bilgi Sarmal)" style="min-width:280px" onkeydown="if(event.key==='Enter')addSrc('${t}')"><button class="on" onclick="addSrc('${t}')">Kaynak ekle</button></div>
+ <p class="mu">${SR.length?'Her kaynak için ayrı bir sütun var. O kaynakta tamamladığın konunun kutusunu işaretle. Bir konu en az bir kaynakta işaretliyse tamamlanmış sayılır.':'Bu bölüm için henüz kaynak eklemedin. Eklediğin her kaynağa ayrı bir sütun açılır. Buradaki kaynaklar sadece '+t+' konularına aittir.'}</p>
+ <div class="sc"><table class="kt"><tr><th>${t} ${S[s]} konuları${sh}</tr>${rows}</table></div>`}
+function konu(){
+ const s=V.sub,subs=SC.map(x=>btn(S[x],x==s,`V.sub='${x}';render()`,'sb')).join('');
+ return `<div class="row">${subs}</div>${ksec('TYT',s)}${ksec('AYT',s)}`}
+function addSrc(t){const n=$('#sn_'+t).value.trim();if(!n)return;const k=t+'|'+V.sub;(D.src[k]=D.src[k]||[]).push({id:Date.now(),n});save();render()}
+function delSrc(t,s,id){if(!confirm('Bu kaynak ve işaretlerin silinsin mi?'))return;const k=t+'|'+s;D.src[k]=D.src[k].filter(r=>r.id!==id);
+ Object.keys(D.sd).forEach(x=>{if(x.startsWith(k+'|')&&x.endsWith('|'+id))delete D.sd[x]});save();render()}
+function tks(t,s,i,id,el){const k=t+'|'+s+'|'+i+'|'+id;if(el.checked)D.sd[k]=1;else delete D.sd[k];save();upd(t,s)}
+
+/* 2. Deneme takibi */
+function deneme(){
+ const t=V.dt,L=SUB[t],E=exs(t),tot=e=>+L.reduce((a,s)=>a+(net(e.v[s])||0),0).toFixed(2);
+ const subs=btn('TYT Denemeleri',t=='TYT',"V.dt='TYT';render()",'sb')+btn('AYT Denemeleri',t=='AYT',"V.dt='AYT';render()",'sb');
+ const inp=L.map(s=>`<div class="c"><b>${S[s]}</b> <span class="mu">${Q[t][s]} soru</span><div class="row">Doğru <input id="d_${s}" type="number" min="0" max="${Q[t][s]}"> Yanlış <input id="y_${s}" type="number" min="0" max="${Q[t][s]}"></div></div>`).join('');
+ const rows=[...E].reverse().map(e=>`<tr><td>${e.d}</td><td>${esc(e.n)}</td>${L.map(s=>`<td>${e.v[s]?e.v[s][0]+'D '+e.v[s][1]+'Y<div class="mu">net '+net(e.v[s])+'</div>':'-'}</td>`).join('')}<td><b>${tot(e)}</b></td><td><button onclick="delEx(${e.id})">Sil</button></td></tr>`).join('');
+ return `<div class="row">${subs}</div>
+ <h2>Yeni ${t} denemesi</h2>
+ <div class="row"><input id="ed" type="date" value="${today()}"><input id="en" placeholder="Deneme adı (isteğe bağlı)" style="min-width:230px"></div>
+ <div class="g">${inp}</div>
+ <div class="row"><button class="on" onclick="addEx()">Denemeyi kaydet</button><span id="msg" class="dn"></span></div>
+ <p class="mu">Net = doğru − yanlış / 4. Boş bıraktığın dersler hesaba katılmaz. Kaydedince yanlış konularını girmen için sayfanın en altına inersin.</p>
+ <h2>Geçmiş ${t} denemeleri</h2>
+ <div class="sc"><table><tr><th>Tarih<th>Deneme${L.map(s=>'<th>'+S[s]).join('')}<th>Toplam net<th></tr>${rows||`<tr><td colspan="${L.length+4}" class="mu">Henüz deneme eklenmedi.</td></tr>`}</table></div>
+ ${wrongSec(t,E)}`}
+function addEx(){
+ const t=V.dt,v={};
+ for(const s of SUB[t]){const d=$('#d_'+s).value,y=$('#y_'+s).value;
+  if(d===''&&y==='')continue;
+  v[s]=[+d||0,+y||0];
+  if(v[s][0]<0||v[s][1]<0||v[s][0]+v[s][1]>Q[t][s]){$('#msg').textContent=S[s]+': doğru + yanlış, '+Q[t][s]+' soruyu geçemez.';return}}
+ if(!Object.keys(v).length){$('#msg').textContent='En az bir dersin doğru/yanlış sayısını gir.';return}
+ const id=Date.now();
+ D.ex.push({id,t,d:$('#ed').value||today(),n:$('#en').value.trim()||t+' Deneme '+(exs(t).length+1),v});
+ V.e=id;save();render();$('#wr').scrollIntoView()}
+function delEx(id){if(!confirm('Bu deneme ve yanlış konu kayıtları silinsin mi?'))return;
+ D.ex=D.ex.filter(e=>e.id!==id);D.wr=D.wr.filter(w=>w.e!==id);save();render()}
+function wrongSec(t,E){
+ if(!E.length)return `<h2 id="wr">Yanlış yaptığım konular</h2><p class="mu">Önce yukarıdan bir deneme kaydet, sonra yanlışlarının konularını burada girersin.</p>`;
+ const ed=[...E].reverse(),e=ed.find(x=>x.id==V.e)||ed[0];V.e=e.id;
+ if(!SUB[t].includes(V.ws))V.ws=SUB[t][0];
+ const eo=ed.map(x=>`<option value="${x.id}" ${x.id==e.id?'selected':''}>${x.d} - ${esc(x.n)}</option>`).join('');
+ const so=SUB[t].map(s=>`<option value="${s}" ${s==V.ws?'selected':''}>${S[s]}</option>`).join('');
+ const to=T[t][V.ws].map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+ const mine=D.wr.filter(w=>w.e===e.id);
+ const sum=SUB[t].map(s=>{const g=mine.filter(w=>w.s===s).reduce((a,w)=>a+w.k,0),y=e.v[s]?e.v[s][1]:null;
+  return y==null?'':`<div class="c"><b>${S[s]}</b><div>${g} yanlışın konusu girildi</div><div class="mu">Denemede ${y} yanlışın var</div></div>`}).join('');
+ const rows=mine.map(w=>`<tr><td>${S[w.s]}</td><td>${T[t][w.s][w.c]}</td><td>${w.k}</td><td><button onclick="delWr(${w.id})">Sil</button></td></tr>`).join('');
+ return `<h2 id="wr">Yanlış yaptığım konular</h2>
+ <div class="row">Deneme <select onchange="V.e=+this.value;render()">${eo}</select></div>
+ <div class="row"><select onchange="V.ws=this.value;render()">${so}</select><select id="wt" style="max-width:340px">${to}</select>
+ Yanlış sayısı <input id="wk" type="number" min="1" value="1"><button class="on" onclick="addWr()">Konuyu ekle</button></div>
+ <div class="g">${sum}</div>
+ <div class="sc"><table><tr><th>Ders<th>Konu<th>Yanlış<th></tr>${rows||'<tr><td colspan="4" class="mu">Bu deneme için henüz konu girilmedi.</td></tr>'}</table></div>`}
+function addWr(){
+ const c=+$('#wt').value,k=Math.max(1,+$('#wk').value||1),x=D.wr.find(w=>w.e===V.e&&w.s===V.ws&&w.c===c);
+ if(x)x.k+=k;else D.wr.push({id:Date.now(),e:V.e,s:V.ws,c,k});
+ save();render();$('#wr').scrollIntoView()}
+function delWr(id){D.wr=D.wr.filter(w=>w.id!==id);save();render()}
+
+/* 3. Deneme analizi */
+function chart(s){
+ const w=270,h=118,pl=8,pr=8,pt=18,pb=18,mx=Math.max(0,...s),mn=Math.min(0,...s),rg=(mx-mn)||1;
+ const Y=v=>pt+(mx-v)/rg*(h-pt-pb),z=Y(0),sl=(w-pl-pr)/s.length,bw=Math.min(26,sl*.7),X=i=>pl+(i+.5)*sl;
+ const bars=s.map((v,i)=>{const y=Math.min(Y(v),z),hh=Math.max(1,Math.abs(Y(v)-z));return `<rect x="${(X(i)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" rx="2" fill="var(--ac)" opacity=".85"/>`}).join('');
+ const lab=s.length<=14?s.map((v,i)=>`<text x="${X(i).toFixed(1)}" y="${(v>=0?Y(v)-4:Y(v)+11).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--tx)">${v}</text>`).join(''):'';
+ const xl=s.map((_,i)=>(s.length<=12||i%Math.ceil(s.length/12)==0)?`<text x="${X(i).toFixed(1)}" y="${h-4}" text-anchor="middle" font-size="9" fill="var(--mu)">${i+1}</text>`:'').join('');
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%"><line x1="${pl}" y1="${z.toFixed(1)}" x2="${w-pr}" y2="${z.toFixed(1)}" stroke="var(--ln)"/>${bars}${lab}${xl}</svg>`}
+function dcard(name,ser,max){
+ const n=ser.length;
+ if(!n)return `<div class="c"><b>${name}</b><div class="mu">Henüz deneme yok</div></div>`;
+ const l=ser[n-1];
+ return `<div class="c"><b>${name}</b><div class="big">${l}<small> / ${max}</small></div>
+ <div class="mu">Ortalama ${(ser.reduce((a,b)=>a+b,0)/n).toFixed(2)}, en iyi ${Math.max(...ser)}, ${n} deneme</div>${chart(ser)}</div>`}
+function wst(){
+ const m={};
+ D.wr.forEach(w=>{const e=D.ex.find(x=>x.id===w.e);if(!e)return;
+  const newer=D.ex.filter(x=>x.t===e.t&&(x.d>e.d||(x.d===e.d&&x.id>e.id))).length,k=e.t+'|'+w.s+'|'+w.c;
+  const o=m[k]=m[k]||{k,t:e.t,s:w.s,c:w.c,n:0,r:0,e:0};o.e++;o.n+=w.k;o.r+=w.k/(1+0.3*newer)});
+ return Object.values(m).sort((a,b)=>b.n-a.n||b.r-a.r)}
+const lbl=o=>`${S[o.s]} (${o.t}): ${T[o.t][o.s][o.c]}`;
+function analiz(){
+ const blk=t=>{const E=exs(t),L=SUB[t],tot=e=>+L.reduce((a,s)=>a+(net(e.v[s])||0),0).toFixed(2);
+  return `<h2>${t} denemeleri: ders ders netler</h2><div class="g w">${dcard('Toplam net',E.map(tot),L.reduce((a,s)=>a+Q[t][s],0))}${L.map(s=>dcard(S[s],E.map(e=>net(e.v[s])).filter(x=>x!=null),Q[t][s])).join('')}</div>`};
+ const top=wst().slice(0,10),mx=top.length?top[0].n:1;
+ const rows=top.map((o,i)=>`<tr><td>${i+1}</td><td>${S[o.s]}</td><td>${T[o.t][o.s][o.c]}</td><td>${o.t}</td><td><b>${o.n}</b></td><td style="width:24%"><div class="bar"><i style="width:${Math.round(o.n/mx*100)}%"></i></div></td></tr>`).join('');
+ return `${blk('TYT')}${blk('AYT')}
+ <h2>En çok yanlış yaptığım 10 konu</h2>
+ <div class="sc"><table><tr><th>#<th>Ders<th>Konu<th>Deneme<th>Yanlış<th></tr>${rows||'<tr><td colspan="6" class="mu">Henüz yanlış konu girilmedi. Deneme takibi sekmesinin en altından girebilirsin.</td></tr>'}</table></div>`}
+
+/* 4. Haftalık program (boş, kendin doldur) */
+const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+function plan(){
+ const P=D.pl,td=(new Date().getDay()+6)%7;
+ const head=DAYS.map((d,i)=>`<th class="${i==td?'td':''}">${d}${i==td?' <span class="tag">bugün</span>':''}</th>`).join('');
+ const rows=P.r.map(r=>`<tr><td class="tm"><input value="${esc(r.t)}" placeholder="Saat" oninput="plT(${r.id},this.value)"> <button class="x" title="Satırı sil" onclick="plDel(${r.id})">×</button></td>${DAYS.map((d,i)=>`<td class="${i==td?'td':''}"><textarea rows="3" aria-label="${d} ${esc(r.t)}" oninput="plC('${r.id}|${i}',this.value)">${esc(P.c[r.id+'|'+i]||'')}</textarea></td>`).join('')}</tr>`).join('');
+ return `<h2>Haftalık program</h2>
+ <p class="mu">Hücrelere istediğini yaz, kendiliğinden kaydedilir. Soldaki saatleri de değiştirebilirsin.</p>
+ <div class="row"><button class="on" onclick="plAdd()">+ Satır ekle</button><button onclick="plClr()">Tüm hücreleri temizle</button></div>
+ <div class="sc"><table class="pl"><tr><th>Saat${head}</tr>${rows}</table></div>
+ ${agirlik()}`}
+function plT(id,v){const r=D.pl.r.find(x=>x.id===id);if(r){r.t=v;save()}}
+function plC(k,v){if(v.trim())D.pl.c[k]=v;else delete D.pl.c[k];save()}
+function plAdd(){D.pl.r.push({id:Date.now(),t:''});save();render()}
+function plDel(id){const has=DAYS.some((_,i)=>D.pl.c[id+'|'+i]);if(has&&!confirm('Bu satırdaki yazılar silinsin mi?'))return;
+ D.pl.r=D.pl.r.filter(r=>r.id!==id);DAYS.forEach((_,i)=>delete D.pl.c[id+'|'+i]);save();render()}
+function plClr(){if(!confirm('Tüm hücreler temizlensin mi?'))return;D.pl.c={};save();render()}
+
+/* Haftalık programın altı: ağırlık verilecek konular (yanlışlara göre) */
+function agirlik(){
+ const W=wst();
+ if(!W.length)return '<h2>Bu hafta ağırlık verebileceğin konular</h2><p class="mu">Deneme takibi sekmesinin en altından yanlış yaptığın konuları girdikçe, ağırlık verebileceğin konular burada görünür.</p>';
+ const wk=[...W].sort((a,b)=>b.r-a.r||b.n-a.n).slice(0,5);
+ const by={};W.forEach(o=>{const k=o.t+'|'+o.s;by[k]=by[k]||{t:o.t,s:o.s,n:0};by[k].n+=o.n});
+ const G=Object.values(by).sort((a,b)=>b.n-a.n).slice(0,3).map(g=>`${S[g.s]} (${g.t}) ${g.n} yanlış`).join(', ');
+ const rc=wk.map((o,i)=>`<div class="rc"><b>${i+1}. ${lbl(o)}</b><span class="tag">${o.n} yanlış</span><div class="mu">Bu konuya ağırlık verebilirsin${o.e>1?`, ${o.e} farklı denemede yanlış çıktı`:''}.</div></div>`).join('');
+ return `<h2>Bu hafta ağırlık verebileceğin konular</h2>
+ <p class="mu">Yanlış yaptığın konulara göre hazırlandı. Son denemelerdeki yanlışlar daha çok ağırlık taşır. Programını yine kendin dolduruyorsun, bunlar sadece aklında dursun diye.</p>
+ ${rc}
+ <p class="mu">Yanlışların en çok olduğu dersler: ${G}.</p>`}
+
+/* 5. Çalışma takibi */
+const DS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],MN=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const p2=n=>String(n).padStart(2,'0');
+const ld=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const pd=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const wkS=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ld(d)};
+const fm=m=>{m=Math.round(m);const a=Math.floor(m/60),b=m%60;return a?a+' sa'+(b?' '+b+' dk':''):b+' dk'};
+const dl=s=>`${s.slice(8)}.${s.slice(5,7)}.${s.slice(0,4)} ${DAYS[(pd(s).getDay()+6)%7]}`;
+const ent=()=>Object.entries(D.st).map(([d,m])=>({d,m:+m||0})).sort((a,b)=>a.d.localeCompare(b.d));
+function sm(L){if(!L.length)return null;const s=L.reduce((a,x)=>a+x.m,0);let mx=L[0],mn=L[0];L.forEach(x=>{if(x.m>mx.m)mx=x;if(x.m<mn.m)mn=x});return{n:L.length,s,a:s/L.length,mx,mn}}
+function scard(name,L){const r=sm(L);
+ if(!r)return `<div class="c"><b>${name}</b><div class="mu">Henüz kayıt yok</div></div>`;
+ return `<div class="c"><b>${name}</b><div class="big">${fm(r.s)}<small> toplam</small></div><div class="mu">Günlük ortalama <b>${fm(r.a)}</b> (${r.n} gün)</div><div class="mu">En çok: ${dl(r.mx.d)}, ${fm(r.mx.m)}</div><div class="mu">En az: ${dl(r.mn.d)}, ${fm(r.mn.m)}</div></div>`}
+function bchart(v,lb){
+ const w=420,h=150,pl=10,pr=10,pt=18,pb=24,mx=Math.max(1,...v),sl=(w-pl-pr)/v.length,bw=Math.min(34,sl*.66),X=i=>pl+(i+.5)*sl,Y=x=>pt+(1-x/mx)*(h-pt-pb),z=Y(0);
+ const bars=v.map((x,i)=>{const y=Y(x);return `<rect x="${(X(i)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,z-y).toFixed(1)}" rx="2" fill="var(--ac)" opacity=".85"/><text x="${X(i).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--tx)">${x?+x.toFixed(1):''}</text><text x="${X(i).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--mu)">${lb[i]}</text>`}).join('');
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:640px"><line x1="${pl}" y1="${z.toFixed(1)}" x2="${w-pr}" y2="${z.toFixed(1)}" stroke="var(--ln)"/>${bars}</svg>`}
+function calis(){
+ const E=ent(),t=ld(),cd=V.cd||t,cur=D.st[cd],wk=wkS(t),mo=t.slice(0,7);
+ const hw=E.filter(x=>wkS(x.d)===wk),hm=E.filter(x=>x.d.slice(0,7)===mo);
+ const v14=[],l14=[];for(let i=13;i>=0;i--){const d=pd(t);d.setDate(d.getDate()-i);const k=ld(d);v14.push((D.st[k]||0)/60);l14.push(k.slice(8))}
+ const v8=[],l8=[];for(let i=7;i>=0;i--){const d=pd(wk);d.setDate(d.getDate()-7*i);const k=ld(d);v8.push(E.filter(x=>wkS(x.d)===k).reduce((a,x)=>a+x.m,0)/60);l8.push(k.slice(8)+'.'+k.slice(5,7))}
+ const v6=[],l6=[];for(let i=5;i>=0;i--){const d=new Date(new Date().getFullYear(),new Date().getMonth()-i,1),k=d.getFullYear()+'-'+p2(d.getMonth()+1),L=E.filter(x=>x.d.slice(0,7)===k);v6.push(L.length?L.reduce((a,x)=>a+x.m,0)/L.length/60:0);l6.push(MN[d.getMonth()])}
+ const wa=DAYS.map((_,w)=>{const L=E.filter(x=>(pd(x.d).getDay()+6)%7===w);return L.length?L.reduce((a,x)=>a+x.m,0)/L.length:null});
+ const ws=wa.map((v,i)=>({v,i})).filter(x=>x.v!=null);
+ const bw=ws.length>1?ws.reduce((a,b)=>b.v>a.v?b:a):null,ww=ws.length>1?ws.reduce((a,b)=>b.v<a.v?b:a):null;
+ const nW=new Set(E.map(x=>wkS(x.d))).size,nM=new Set(E.map(x=>x.d.slice(0,7))).size,tot=E.reduce((a,x)=>a+x.m,0);
+ const rows=[...E].reverse().slice(0,30).map(x=>`<tr><td>${dl(x.d)}</td><td><b>${fm(x.m)}</b></td><td><button onclick="calSil('${x.d}')">Sil</button></td></tr>`).join('');
+ return `<h2>Bugün ne kadar çalıştın?</h2>
+ <div class="row"><input id="cd" type="date" value="${cd}" onchange="V.cd=this.value;render()"><input id="ch" type="number" min="0" max="24" placeholder="0"> saat <input id="cm" type="number" min="0" max="59" placeholder="0"> dakika
+ <button class="on" onclick="calKaydet(0)">Kaydet</button><button onclick="calKaydet(1)">Üstüne ekle</button><span id="cmsg" class="dn"></span></div>
+ <p class="mu">${cur!=null?`${dl(cd)} için kayıtlı süre: <b>${fm(cur)}</b>. “Kaydet” bunun yerine yeni süreyi yazar, “Üstüne ekle” mevcut süreye ekler.`:'Aynı güne tekrar girersen “Kaydet” süreyi günceller, “Üstüne ekle” mevcut süreye ekler. Tarihi değiştirerek geçmiş günleri de girebilirsin.'}</p>
+ <h2>Özet</h2>
+ <div class="g w">${scard('Bu hafta',hw)}${scard('Bu ay',hm)}${scard('Tüm zamanlar',E)}</div>
+ ${E.length?`<p class="mu">Ortalamalar, süre girdiğin günler üzerinden hesaplanır. Haftalık ortalama: <b>${fm(tot/nW)}</b> (${nW} hafta), aylık ortalama: <b>${fm(tot/nM)}</b> (${nM} ay).</p>`:''}
+ ${bw?`<div class="note">En çok çalıştığın gün: <b>${DAYS[bw.i]}</b> (ortalama ${fm(bw.v)}). En az çalıştığın gün: <b>${DAYS[ww.i]}</b> (ortalama ${fm(ww.v)}).</div>`:''}
+ <h2>Grafikler</h2>
+ <div class="g w">
+ <div class="c" style="grid-column:1/-1"><b>Son 14 gün</b> <span class="mu">saat, alttaki sayı ayın günü</span>${bchart(v14,l14)}</div>
+ <div class="c"><b>Haftalık toplam</b> <span class="mu">son 8 hafta, saat</span>${bchart(v8,l8)}</div>
+ <div class="c"><b>Aylık günlük ortalama</b> <span class="mu">son 6 ay, saat</span>${bchart(v6,l6)}</div>
+ <div class="c"><b>Haftanın günlerine göre ortalama</b> <span class="mu">saat</span>${bchart(wa.map(x=>x==null?0:x/60),DS)}</div>
+ </div>
+ <h2>Son kayıtlar</h2>
+ <div class="sc"><table><tr><th>Tarih<th>Süre<th></tr>${rows||'<tr><td colspan="3" class="mu">Henüz süre girmedin.</td></tr>'}</table></div>`}
+function calKaydet(add){
+ const d=$('#cd').value||ld(),m=(+$('#ch').value||0)*60+(+$('#cm').value||0),msg=$('#cmsg');
+ if(m<=0){msg.textContent='Saat veya dakika gir.';return}
+ const tot=add?(D.st[d]||0)+m:m;
+ if(tot>1440){msg.textContent='Bir günde en fazla 24 saat girilebilir.';return}
+ D.st[d]=tot;V.cd=d;save();render()}
+function calSil(d){if(!confirm(dl(d)+' kaydı silinsin mi?'))return;delete D.st[d];save();render()}
+
+/* Notlar: PDF'ler IndexedDB'de saklanır */
+let PF=[],pdb=null;
+const idb=(mode,fn)=>new Promise((ok,no)=>{const tx=pdb.transaction('pdf',mode),q=fn(tx.objectStore('pdf'));tx.oncomplete=()=>ok(q.result);tx.onerror=tx.onabort=()=>no(tx.error)});
+async function pdfLoad(){PF=await idb('readonly',st=>st.getAll());if(V.tab==='notlar')render()}
+try{const o=indexedDB.open('yks_takip_notlar',1);o.onupgradeneeded=()=>o.result.createObjectStore('pdf',{keyPath:'id',autoIncrement:true});o.onsuccess=()=>{pdb=o.result;pdfLoad()}}catch(e){}
+function notlar(){
+ const s=V.ns||'fiz',subs=['fiz','kim','biy'].map(x=>btn(S[x],x==s,`V.ns='${x}';render()`,'sb')).join('');
+ const list=T.AYT[s].map((u,i)=>{const F=PF.filter(f=>f.k===s+'|'+u);
+  return `<div class="un"><button onclick="pdfPick(${i})"><span>${i+1}. ${u}</span><span class="mu">${F.length?F.length+' PDF · ':''}+ PDF yükle</span></button>${F.map(f=>`<div class="pf"><button onclick="pdfOpen(${f.id})">📄 ${esc(f.name)}</button><button onclick="pdfDel(${f.id})">Sil</button></div>`).join('')}</div>`}).join('');
+ return `<div class="row">${subs}</div><p class="mu">Ünite başlığına tıklayıp PDF yükle, dosya adına tıklayıp notu aç. PDF'ler bu tarayıcıda saklanır ve JSON yedeğine dahil değildir; asıl dosyaları silme.</p>${list}`}
+function pdfPick(i){
+ const s=V.ns||'fiz',k=s+'|'+T.AYT[s][i],inp=document.createElement('input');inp.type='file';inp.accept='application/pdf,.pdf';inp.multiple=true;
+ inp.onchange=async()=>{try{for(const f of inp.files){if(!/\.pdf$/i.test(f.name)){alert(f.name+' bir PDF değil.');continue}await idb('readwrite',st=>st.add({k,name:f.name,blob:f}))}await pdfLoad()}catch(e){alert('PDF kaydedilemedi. Tarayıcı kaydı kapalı ya da depolama alanı dolu olabilir.')}};
+ inp.click()}
+function pdfOpen(id){
+ const f=PF.find(x=>x.id===id),url=URL.createObjectURL(new Blob([f.blob],{type:'application/pdf'})),d=document.createElement('div');
+ d.id='pv';d.innerHTML=`<div class="row"><b>${esc(f.name)}</b><a href="${url}" target="_blank">Yeni sekmede aç</a><button>Kapat</button></div><iframe src="${url}" title="PDF"></iframe>`;
+ d.querySelector('button').onclick=()=>{d.remove();URL.revokeObjectURL(url)};document.body.appendChild(d)}
+async function pdfDel(id){if(!confirm('Bu PDF silinsin mi?'))return;await idb('readwrite',st=>st.delete(id));pdfLoad()}
+
+/* Yedek */
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='yks-takip-yedek.json';a.click()}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{D=Object.assign({ex:[],wr:[],src:{},sd:{}},JSON.parse(r.result));mig();save();render()}catch(e){alert('Yedek dosyası okunamadı.')}};r.readAsText(f)}
+render();
+</script></body></html>
