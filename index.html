@@ -61,29 +61,30 @@ svg{color:var(--ac);display:block;margin-top:6px}
 /* Mobil uyum */
 html{-webkit-text-size-adjust:100%}
 @media (max-width:700px){
+body{font-size:13.5px}
 header{padding:8px 10px 0;gap:6px;position:sticky;top:0;z-index:20;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
-h1{font-size:18px}
+h1{font-size:16px}
 nav{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 10px 8px;margin:0 -10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;white-space:nowrap;padding:9px 14px;border-radius:999px}
+nav button{flex:0 0 auto;white-space:nowrap;padding:5px 11px;border-radius:999px;font-size:13px}
 main{padding:10px 10px 40px}
-button,select,input{min-height:40px;font-size:16px;padding:6px 12px}
-input[type=checkbox]{width:22px;height:22px;min-height:0}
-input[type=number]{width:70px}
+button,select,input{min-height:32px;font-size:14px;padding:3px 9px}
+input[type=checkbox]{width:18px;height:18px;min-height:0}
+input[type=number]{width:58px}
 .row{gap:6px;margin:10px 0}
 .row>*{max-width:100%}
 .g{grid-template-columns:1fr 1fr}
 .g.w{grid-template-columns:1fr}
-.c{padding:10px 11px}
-.big{font-size:24px}
-.ks{font-size:17px;margin-top:26px}
-h2{font-size:15px}
-th,td{padding:8px 7px}
+.c{padding:8px 9px}
+.big{font-size:20px}
+.ks{font-size:15px;margin-top:22px}
+h2{font-size:14px}
+th,td{padding:5px 6px;font-size:13px}
 .kt td:first-child{min-width:150px;max-width:170px}
 .pl{min-width:760px}
-.pl textarea{font-size:16px}
+.pl textarea{font-size:14px}
 .pl td.tm input{width:90px}
-.un>button{padding:12px;min-height:48px;gap:8px}
+.un>button{padding:8px 10px;min-height:38px;gap:8px}
 .pf{padding:6px 10px}
 .rc{padding:9px 11px}
 footer{flex-direction:column;align-items:stretch}
@@ -354,7 +355,7 @@ function notlar(){
  const s=V.ns||'fiz',subs=['fiz','kim','biy'].map(x=>btn(S[x],x==s,`V.ns='${x}';render()`,'sb')).join('');
  const list=T.AYT[s].map((u,i)=>{const F=PF.filter(f=>f.k===s+'|'+u);
   return `<div class="un"><button onclick="pdfPick(${i})"><span>${i+1}. ${u}</span><span class="mu">${F.length?F.length+' PDF · ':''}+ PDF yükle</span></button>${F.map(f=>`<div class="pf"><button onclick="pdfOpen(${f.id})">📄 ${esc(f.name)}</button><button onclick="pdfDel(${f.id})">Sil</button></div>`).join('')}</div>`}).join('');
- return `<div class="row">${subs}</div><p class="mu">Ünite başlığına tıklayıp PDF yükle, dosya adına tıklayıp notu aç. PDF'ler bu tarayıcıda saklanır ve JSON yedeğine dahil değildir; asıl dosyaları silme.</p>${list}`}
+ return `<div class="row">${subs}</div><p class="mu">Ünite başlığına tıklayıp PDF yükle, dosya adına tıklayıp notu aç. PDF'ler bu tarayıcıda saklanır ve JSON yedeğine de eklenir (yedek dosyası büyük olabilir).</p>${list}`}
 function pdfPick(i){
  const s=V.ns||'fiz',k=s+'|'+T.AYT[s][i],inp=document.createElement('input');inp.type='file';inp.accept='application/pdf,.pdf';inp.multiple=true;
  inp.onchange=async()=>{try{for(const f of inp.files){if(!/\.pdf$/i.test(f.name)){alert(f.name+' bir PDF değil.');continue}await idb('readwrite',st=>st.add({k,name:f.name,blob:f}))}await pdfLoad()}catch(e){alert('PDF kaydedilemedi. Tarayıcı kaydı kapalı ya da depolama alanı dolu olabilir.')}};
@@ -366,7 +367,11 @@ function pdfOpen(id){
 async function pdfDel(id){if(!confirm('Bu PDF silinsin mi?'))return;await idb('readwrite',st=>st.delete(id));pdfLoad()}
 
 /* Yedek */
-function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='yks-takip-yedek.json';a.click()}
-function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{D=Object.assign({ex:[],wr:[],src:{},sd:{}},JSON.parse(r.result));mig();save();render()}catch(e){alert('Yedek dosyası okunamadı.')}};r.readAsText(f)}
+function b2d(b){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)})}
+async function exp(){try{let L=pdb?await idb('readonly',st=>st.getAll()):[];const P=[];for(const f of L)P.push({k:f.k,name:f.name,data:await b2d(f.blob)});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},D,{_pdf:P}))],{type:'application/json'}));a.download='yks-takip-yedek.json';a.click()}catch(e){alert('Yedek hazırlanamadı.')}}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=async()=>{try{const J=JSON.parse(r.result),P=J._pdf||[];delete J._pdf;D=Object.assign({ex:[],wr:[],src:{},sd:{}},J);mig();save();
+ if(P.length&&pdb){const have=PF.map(x=>x.k+'|'+x.name);for(const p of P){if(have.includes(p.k+'|'+p.name))continue;const b=await (await fetch(p.data)).blob();await idb('readwrite',st=>st.add({k:p.k,name:p.name,blob:b}))}await pdfLoad()}
+ render()}catch(e){alert('Yedek dosyası okunamadı.')}};r.readAsText(f)}
 render();
 </script></body></html>
